@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "overall_verdict",
+    "findings",
+    "questions",
+    "accepted_risk_candidates",
+    "traceability_gaps"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "overall_verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "pass_with_minor_comments",
+        "changes_requested",
+        "blocked"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "title",
+          "description",
+          "evidence",
+          "recommendation",
+          "file_hint",
+          "line_hint"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "question",
+              "false_positive_candidate"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "spec",
+              "architecture",
+              "dotnet10",
+              "vbnet_migration",
+              "sql",
+              "excelcreator",
+              "hulft",
+              "auth",
+              "security",
+              "test",
+              "docs",
+              "operations",
+              "ai_governance"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "file_hint": {
+            "type": "string"
+          },
+          "line_hint": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accepted_risk_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "traceability_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
